@@ -1,0 +1,17 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地工具与部署产物
+.wrangler/
+.screenshots/
+.trae-html-share-packages/
+
+# 依赖与缓存（本项目无构建依赖，保留以防误装）
+node_modules/
+.cache/
+
+# 日志与临时文件
+*.log
+*.tmp
