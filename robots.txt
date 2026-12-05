@@ -1,0 +1,11 @@
+# 悦妳莱官网 · 允许所有搜索引擎与 AI 爬虫抓取
+User-agent: *
+Allow: /
+
+# 内部文档与本地工具产物，不参与收录
+Disallow: /README.txt
+Disallow: /AGENTS.md
+Disallow: /.gitignore
+Disallow: /.wrangler/
+Disallow: /.screenshots/
+Disallow: /.trae-html-share-packages/
