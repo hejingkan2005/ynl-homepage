@@ -4,7 +4,7 @@
 
 ## 项目定位
 
-悦妳莱 · ONDA · 修丽可 · 科技美肤的静态品牌官网，共 9 个页面，面向女性美容护理客群。
+悦妳莱·科技美肤空间的静态品牌官网，共 9 个页面，面向女性美容护理客群。
 线上地址：https://ynl-homepage.pages.dev
 
 ## 技术事实
@@ -43,7 +43,7 @@ npx wrangler@latest login
 |-|-|
 | `index.html` | 首页：hero、品牌释义、初心、理念、服务、空间、评价、知识、CTA |
 | `about/index.html` | 品牌故事、坚持、空间哲学、时间线 |
-| `services/index.html` | 服务总览与 ONDA / 修丽可介绍 |
+| `services/index.html` | 服务总览与科技美肤空间介绍 |
 | `services/facial/index.html` | 面部护理疗程、流程、FAQ |
 | `services/skin/index.html` | 皮肤管理方向、周期、FAQ |
 | `gallery/index.html` | 图片筛选 + 灯箱 |
@@ -67,7 +67,7 @@ npx wrangler@latest login
 5. 文案使用简体中文，语气克制、温和，不写夸大疗效或医疗承诺。
 6. 图片放入 `assets/images/`，使用语义化英文文件名，JPG 最长边 ≤1800px、质量约 82；不要提交 PSD、原始超大图或未使用素材。
 7. 保持无障碍：图片有 `alt`，交互控件有可读标签，键盘可操作，尊重 `prefers-reduced-motion`。
-8. 门店电话必须同步 `tel:` 链接（当前为 `tel:02161886188`）。
+8. 门店电话必须同步 `tel:` 链接（当前为 `tel:13370259131`）。
 
 ## 禁止事项
 

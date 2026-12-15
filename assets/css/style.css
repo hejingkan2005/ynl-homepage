@@ -2138,6 +2138,22 @@ a.figure:hover img,
   white-space: nowrap;
 }
 
+.menu-item__main { min-width: 0; }
+
+.menu-item__main .menu-item__desc {
+  display: block;
+  margin-top: 6px;
+}
+
+.menu-item__detail {
+  display: block;
+  max-width: 26em;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
 .menu-item__dots {
   flex: 1;
   border-bottom: 1px dotted var(--line-strong);
