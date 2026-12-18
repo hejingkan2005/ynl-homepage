@@ -9,3 +9,6 @@ Disallow: /.gitignore
 Disallow: /.wrangler/
 Disallow: /.screenshots/
 Disallow: /.trae-html-share-packages/
+
+# 站点地图
+Sitemap: https://www.yuenilai.com/sitemap.xml
