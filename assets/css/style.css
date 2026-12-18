@@ -2024,6 +2024,8 @@ a.figure:hover img,
 }
 
 .form-success.is-visible { display: block; animation: fadeUp 0.5s var(--ease-out); }
+.form-success a { font-weight: 600; border-bottom: 1px solid currentColor; }
+.form-success a:hover { opacity: 0.75; }
 
 .map-card {
   position: relative;

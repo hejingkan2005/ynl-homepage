@@ -1,4 +1,4 @@
-name: Deploy to Tencent Cloud
+name: Deploy Homepage to Lighthouse
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: production-deploy
-  cancel-in-progress: true
+  group: homepage-production-deploy
+  cancel-in-progress: false
 
 env:
-  DEPLOY_PATH: /var/www/ynl-homepage
+  DEPLOY_PATH: /opt/homepage
 
 jobs:
   deploy:
@@ -20,21 +20,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 只打包对外发布的文件，README / AGENTS / .git / .wrangler 等不会进入服务器
-      - name: Build clean dist
+      - name: Stage public files
         run: |
+          set -euo pipefail
           mkdir -p dist
-          cp -R index.html about services gallery reviews contact blog assets robots.txt dist/
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.wrangler/' \
+            --exclude='node_modules/' \
+            --exclude='deploy/' \
+            --exclude='scripts/' \
+            --exclude='.gitignore' \
+            --exclude='AGENTS.md' \
+            --exclude='README.txt' \
+            --exclude='_redirects' \
+            ./ dist/
 
       - name: Set up SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
         run: |
+          set -euo pipefail
+          PORT="${SSH_PORT:-22}"
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
       - name: Deploy with rsync
         env:
@@ -42,7 +56,17 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ secrets.SSH_PORT }}
         run: |
+          set -euo pipefail
           PORT="${SSH_PORT:-22}"
           rsync -az --delete --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
             dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 20 \
+            --output /dev/null https://www.yuenilai.com/
+          curl --silent --show-error --max-time 20 \
+            --dump-header - --output /dev/null http://yuenilai.com/ \
+            | grep -qi '^location: https://www\.yuenilai\.com/'

@@ -206,7 +206,7 @@
   /* ---------- Contact form ---------- */
   var form = document.querySelector('[data-contact-form]');
   if (form) {
-    var success = document.querySelector('.form-success');
+    var notice = document.querySelector('.form-success');
     var fields = Array.prototype.slice.call(form.querySelectorAll('[required]'));
 
     function validate(field) {
@@ -236,17 +236,17 @@
       e.preventDefault();
       var allOk = fields.every(validate);
       if (!allOk) {
+        if (notice) notice.classList.remove('is-visible');
         var firstBad = form.querySelector('.has-error input, .has-error select, .has-error textarea');
         if (firstBad) firstBad.focus();
         return;
       }
-      if (success) {
-        success.classList.add('is-visible');
-        success.setAttribute('tabindex', '-1');
-        success.focus();
-        success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (notice) {
+        notice.classList.add('is-visible');
+        notice.setAttribute('tabindex', '-1');
+        notice.focus();
+        notice.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       }
-      form.reset();
     });
   }
 
