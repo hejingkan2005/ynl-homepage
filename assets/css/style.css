@@ -1855,6 +1855,20 @@ a.figure:hover img,
 
 .footer-bottom a:hover { color: var(--cream); }
 
+.footer-bottom__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+}
+
+.site-version {
+  color: rgba(250, 247, 241, 0.52);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .footer-note {
   margin-top: 10px;
   font-size: 9.5px;

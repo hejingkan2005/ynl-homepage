@@ -4,8 +4,8 @@
 
 ## 项目定位
 
-悦妳莱·科技美肤空间的静态品牌官网，共 9 个页面，面向女性美容护理客群。
-线上地址：https://ynl-homepage.pages.dev
+悦妳莱·科技美肤空间的静态品牌官网，当前为 7 个独立 HTML 页面，面向女性美容护理客群。
+线上地址：https://www.yuenilai.com
 
 ## 技术事实
 
@@ -13,7 +13,7 @@
 - 不做打包。修改源文件后直接部署。
 - 页面为独立 HTML，共享样式 `assets/css/style.css` 与脚本 `assets/js/main.js`。
 - 字体来自 Google Fonts（Cormorant Garamond、Noto Serif SC、Noto Sans SC），并配置了系统字体回退。
-- 所有页面通过相对路径互相链接，路由即目录（例如 `/services/facial/` → `services/facial/index.html`）。
+- 所有页面通过相对路径互相链接，路由即目录（例如 `/about/` → `about/index.html`）；原面部护理与皮肤管理子页已合并到 `services/index.html` 的对应锚点。
 
 ## 常用命令
 
@@ -23,19 +23,15 @@
 python -m http.server 5173
 ```
 
-部署到 Cloudflare Pages：
+发布版本并部署到腾讯云 Lighthouse：
 
 ```powershell
-npx wrangler pages deploy . --project-name ynl-homepage --branch main --commit-dirty=true
+powershell -ExecutionPolicy Bypass -File .\scripts\release.ps1 -Version 1.0.0
 ```
 
-首次登录：
+`release.ps1` 会更新 `VERSION` 与全部页脚的 `data-site-version`，提交后创建并推送 `v<版本号>` 标签。GitHub Actions 仅在收到 `v*` tag 时部署到 `/opt/homepage`，普通 push 到 `main` 不直接发布生产。
 
-```powershell
-npx wrangler@latest login
-```
-
-不要提交 `.wrangler/`、任何 Token 或本地工具缓存。
+不要提交 `.wrangler/`、任何 Token 或本地工具缓存。Cloudflare Pages 旧项目 `ynl-homepage` 已删除，不再作为生产部署目标。
 
 ## 结构约定
 
@@ -43,9 +39,7 @@ npx wrangler@latest login
 |-|-|
 | `index.html` | 首页：hero、品牌释义、初心、理念、服务、空间、评价、知识、CTA |
 | `about/index.html` | 品牌故事、坚持、空间哲学、时间线 |
-| `services/index.html` | 服务总览与科技美肤空间介绍 |
-| `services/facial/index.html` | 面部护理疗程、流程、FAQ |
-| `services/skin/index.html` | 皮肤管理方向、周期、FAQ |
+| `services/index.html` | 服务总览、皮肤管理/科技美肤/科学代谢锚点与空间介绍 |
 | `gallery/index.html` | 图片筛选 + 灯箱 |
 | `reviews/index.html` | 评分概览与评价卡片 |
 | `contact/index.html` | 门店信息、地图卡片、预约表单 |
@@ -58,7 +52,7 @@ npx wrangler@latest login
 
 1. 样式只写入 `assets/css/style.css`，沿用现有 CSS 变量（`--cream`、`--ink`、`--rose` 等），不要在页面里新增内联样式，除非是 `--d` 动画延迟这类一次性变量。
 2. 交互只写入 `assets/js/main.js`，通过 `data-*` 属性挂载，保持渐进增强：没有 JS 时页面仍可阅读与导航。
-3. 页面结构共享但未模板化。修改导航、页脚、地址、电话、营业时间时，必须同步全部 9 个页面。
+3. 页面结构共享但未模板化。修改导航、页脚、地址、电话、营业时间或版本标记时，必须同步全部现有 HTML 页面。
 4. 新增页面时：
    - 创建 `<route>/index.html`，复制现有页面的 header/footer；
    - 按目录深度修正相对路径（根目录 `assets/...`、二级 `../assets/...`、三级 `../../assets/...`）；
@@ -72,8 +66,8 @@ npx wrangler@latest login
 ## 禁止事项
 
 - 不引入 React/Vue/Tailwind 等框架或构建工具。
-- 不重命名或删除既有路由目录，避免线上链接失效。
-- 不把预约表单描述为“已接入后端”；它目前只是前端演示。
+- 不随意重命名或删除仍被导航、站点地图或外部链接使用的路由目录；如合并路由，必须先同步站内链接并处理旧入口跳转。
+- 不把预约表单描述为“已接入后端”；它目前会提示功能未接入并引导电话预约。
 - 不提交 `.wrangler/`、`.screenshots/`、`.trae-html-share-packages/`、`node_modules/`、日志或任何凭据。
 - 不擅自替换品牌 Logo、品牌色或核心价值观文案。
 
@@ -85,10 +79,10 @@ npx wrangler@latest login
 - 控制台无报错，所有本地资源返回 200。
 - 移动端菜单可打开、跳转后关闭。
 - 画廊筛选与灯箱、评价轮播、FAQ / 文章折叠正常。
-- 表单空提交出现错误提示，填写完整后出现成功提示。
+- 表单空提交出现错误提示，填写完整后出现“暂未接入/电话预约”提示。
 - 地址、电话、营业时间在页脚、移动菜单、联系页保持一致。
 
-部署成功后确认 `https://ynl-homepage.pages.dev` 已更新。
+发布成功后确认 `https://www.yuenilai.com` 已更新，页脚版本号与推送的 `v*` tag 一致。
 
 ## 相关文档
 

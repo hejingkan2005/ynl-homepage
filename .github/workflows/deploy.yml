@@ -1,12 +1,12 @@
-name: Deploy Homepage to Lighthouse
+name: Release Homepage to Lighthouse
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    tags:
+      - 'v*'
 
 concurrency:
-  group: homepage-production-deploy
+  group: homepage-production-release-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -14,11 +14,30 @@ env:
 
 jobs:
   deploy:
+    name: Deploy tagged release
     runs-on: ubuntu-latest
+    if: github.ref_type == 'tag'
 
     steps:
-      - name: Checkout
+      - name: Checkout release tag
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify version markers
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          TAG_VERSION="${RELEASE_TAG#v}"
+
+          test -f VERSION
+          grep -Fx "$TAG_VERSION" VERSION
+
+          MARKER_COUNT="$(grep -Rl --include='*.html' 'data-site-version' . | wc -l | tr -d ' ')"
+          test "$MARKER_COUNT" -ge 1
+
+          grep -R -F "data-site-version>$RELEASE_TAG<" --include='*.html' . >/dev/null
 
       - name: Stage public files
         run: |
@@ -63,10 +82,15 @@ jobs:
             dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
 
       - name: Smoke test
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location --max-time 20 \
             --output /dev/null https://www.yuenilai.com/
+          curl --fail --silent --show-error --location --max-time 20 \
+            https://www.yuenilai.com/ \
+            | grep -F "data-site-version>$RELEASE_TAG<"
           curl --silent --show-error --max-time 20 \
             --dump-header - --output /dev/null http://yuenilai.com/ \
             | grep -qi '^location: https://www\.yuenilai\.com/'
