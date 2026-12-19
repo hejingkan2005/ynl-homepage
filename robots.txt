@@ -1,4 +1,14 @@
 # Yuenilai official website - allow all search engines and AI crawlers
+
+# OpenAI ChatGPT search crawler (surfaces the site in ChatGPT search results)
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI crawler used to train generative AI foundation models
+User-agent: GPTBot
+Allow: /
+
+# All other search engines and AI crawlers
 User-agent: *
 Allow: /
 
