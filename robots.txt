@@ -1,8 +1,8 @@
-# 悦妳莱官网 · 允许所有搜索引擎与 AI 爬虫抓取
+# Yuenilai official website - allow all search engines and AI crawlers
 User-agent: *
 Allow: /
 
-# 内部文档与本地工具产物，不参与收录
+# Internal documents and local tool artifacts, not for indexing
 Disallow: /README.txt
 Disallow: /AGENTS.md
 Disallow: /.gitignore
@@ -10,5 +10,5 @@ Disallow: /.wrangler/
 Disallow: /.screenshots/
 Disallow: /.trae-html-share-packages/
 
-# 站点地图
+# Sitemap
 Sitemap: https://www.yuenilai.com/sitemap.xml
