@@ -1876,6 +1876,193 @@ a.figure:hover img,
   color: rgba(250, 247, 241, 0.3);
 }
 
+/* ---------- Footer social links ---------- */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.footer-social__details {
+  position: relative;
+}
+
+.footer-social__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(250, 247, 241, 0.22);
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(250, 247, 241, 0.78);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+summary.footer-social__btn {
+  list-style: none;
+}
+
+summary.footer-social__btn::-webkit-details-marker {
+  display: none;
+}
+
+.footer-social__icon {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.footer-social__btn--xhs .footer-social__icon {
+  width: 21px;
+  height: 21px;
+}
+
+a.footer-social__btn:hover,
+.footer-social__btn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-social__btn:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+.footer-social__btn--xhs:hover {
+  background: #ff2442;
+  border-color: #ff2442;
+  box-shadow: 0 8px 20px rgba(255, 36, 66, 0.32);
+}
+
+.footer-social__btn--douyin:hover {
+  background: #161823;
+  border-color: #fe2c55;
+  box-shadow: 0 8px 20px rgba(254, 44, 85, 0.3);
+}
+
+.footer-social__btn--channels:hover,
+.footer-social__details[open] .footer-social__btn--channels {
+  background: #07c160;
+  border-color: #07c160;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(7, 193, 96, 0.3);
+}
+
+.footer-social__pop {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 30;
+  width: 252px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 20px 48px rgba(20, 14, 10, 0.32);
+}
+
+.footer-social__pop::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 15px;
+  border: 7px solid transparent;
+  border-bottom-color: var(--cream);
+}
+
+.footer-social__details[open] .footer-social__pop {
+  animation: social-pop 0.28s var(--ease) both;
+}
+
+@keyframes social-pop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.footer-social__pop .footer-social__pop-kicker {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.footer-social__pop .footer-social__pop-name {
+  margin: 0 0 12px;
+  max-width: none;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.footer-social__copy {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.footer-social__copy:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+.footer-social__copy:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.footer-social__copy.is-copied {
+  background: #07c160;
+  border-color: #07c160;
+}
+
+.footer-social__pop .footer-social__pop-hint {
+  margin: 10px 0 0;
+  max-width: none;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(43, 36, 30, 0.58);
+}
+
+@media (max-width: 480px) {
+  .footer-social__pop {
+    width: min(252px, 78vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social__btn,
+  .footer-social__copy {
+    transition: none;
+  }
+  .footer-social__details[open] .footer-social__pop {
+    animation: none;
+  }
+}
+
 /* ---------- Contact ---------- */
 
 .contact-grid {

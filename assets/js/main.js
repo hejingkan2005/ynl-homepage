@@ -256,6 +256,82 @@
     if (target && target.tagName === 'DETAILS') target.open = true;
   }
 
+  /* ---------- Footer social: WeChat Channels account popover ---------- */
+  document.querySelectorAll('[data-copy-account]').forEach(function (btn) {
+    var resetTimer = null;
+    var originalLabel = btn.textContent;
+
+    function showCopied() {
+      btn.textContent = '已复制';
+      btn.classList.add('is-copied');
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        btn.textContent = originalLabel;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    }
+
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy-account') || '';
+      if (!text) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+          if (legacyCopy(text)) showCopied();
+          else window.prompt('请长按或手动选择复制视频号名称', text);
+        });
+      } else if (legacyCopy(text)) {
+        showCopied();
+      } else {
+        window.prompt('请长按或手动选择复制视频号名称', text);
+      }
+    });
+  });
+
+  document.querySelectorAll('.footer-social__details').forEach(function (box) {
+    box.addEventListener('toggle', function () {
+      if (!box.open) return;
+      document.querySelectorAll('.footer-social__details').forEach(function (other) {
+        if (other !== box) other.open = false;
+      });
+      var pop = box.querySelector('.footer-social__pop');
+      if (pop) {
+        window.requestAnimationFrame(function () {
+          pop.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+        });
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (box.open && !box.contains(e.target)) box.open = false;
+    });
+
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        if (box.open) {
+          box.open = false;
+          var summary = box.querySelector('summary');
+          if (summary) summary.focus();
+        }
+      }
+    });
+  });
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
